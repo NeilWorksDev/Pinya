@@ -4,10 +4,12 @@ import { NextRequest, NextResponse } from "next/server";
 export const POST = async (request: { json: () => any }) => {
   try {
     const adminreg = await request.json();
-    const { username, email, password } = adminreg;
+    const { firstName, lastName, username, email, password } = adminreg;
 
     const newAdmin = await prisma.admin.create({
       data: {
+        firstName,
+        lastName,
         username,
         email,
         password,
@@ -16,6 +18,7 @@ export const POST = async (request: { json: () => any }) => {
     });
     return NextResponse.json(newAdmin);
   } catch (err) {
+    console.error("Error creating admin:", err);
     return NextResponse.json(
       { message: "Error Posting Data to Database", err },
       { status: 500 }

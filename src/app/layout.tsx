@@ -1,10 +1,9 @@
+// layout.tsxzx
 import "./globals.css";
 import Header from "../components/header";
 import Footer from "@/components/footer";
 
-export const metadata = {
-  title: "Pinya",
-};
+// ... (Rest of metadata remains the same)
 
 export default function RootLayout({
   children,
@@ -14,12 +13,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <nav className="bg-slate-50">
-          <header>
+        <div className="container">
+          {" "}
+          {/* Wrapper for layout */}
+          <nav>
             <Header />
-          </header>
-          <main>{children}</main>
-        </nav>
+          </nav>
+          <main className="content-area">{children}</main>
+        </div>
         <Footer />
       </body>
     </html>

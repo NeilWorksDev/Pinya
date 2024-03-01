@@ -33,7 +33,7 @@ export const PATCH = async (
 ) => {
   try {
     const adminData = await request.json();
-    const { username, email, password } = adminData;
+    const { firstName, lastName, username, email, password } = adminData;
 
     const { id } = params;
 
@@ -42,6 +42,8 @@ export const PATCH = async (
         adminId: id,
       },
       data: {
+        firstName,
+        lastName,
         username,
         email,
         password,

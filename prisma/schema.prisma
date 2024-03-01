@@ -8,15 +8,14 @@ generator client {
 }
 
 model Admin {
-  adminId               String   @id @default(auto()) @map("_id") @db.ObjectId
-  firstName             String
-  lastName              String
-  username              String   @unique
-  email                 String   @unique
-  password              String
-  registration          DateTime @default(now())
-  registrationFormatted String?
-  lastLogin             DateTime
+  adminId      String   @id @default(auto()) @map("_id") @db.ObjectId
+  firstName    String
+  lastName     String
+  username     String   @unique
+  email        String   @unique
+  password     String
+  registration DateTime @default(now())
+  lastLogin    DateTime
 }
 
 model Artist {
