@@ -10,7 +10,8 @@ const AddAdmin = () => {
   const [username, setUsername] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
-  const [profileImage, setProfileImage] = useState("");
+  const [fileUrl, setPic] = useState("");
+  const [imgKey, setKey] = useState("");
   const [role, setRole] = useState("editor");
 
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -33,8 +34,12 @@ const AddAdmin = () => {
     setLastName(e.target.value);
   };
 
-  const handleProfileImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setProfileImage(e.target.value);
+  const handlePicChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setPic(e.target.value);
+  };
+
+  const handleKeyChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setKey(e.target.value);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -117,15 +122,16 @@ const AddAdmin = () => {
             />
 
             <label className="block text-gray-700 text-sm font-bold mb-2">
-              Upload Profile Image: (logic to upload image to db currently
-              unavailable)
+              ProfileImage:
             </label>
+
             <input
-              /*
+              
             className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-            type="file"
+            type="image"
             accept="image/*"
-            onChange={handleProfileImageChange} */
+            value={fileUrl}
+            onChange={handlePicChange} 
               readOnly
             />
           </div>

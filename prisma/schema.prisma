@@ -16,6 +16,9 @@ model Admin {
   password     String
   registration DateTime @default(now())
   lastLogin    DateTime
+  fileUrl       String  
+  imgKey        String
+  deleted      Boolean  @default(false)
 }
 
 model Artist {
